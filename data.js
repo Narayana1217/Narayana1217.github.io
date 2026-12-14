@@ -8,7 +8,7 @@ window.SITE = {
   "links": [
     {
       "label": "GitHub",
-      "url": "https://github.com/Narayana121"
+      "url": "https://github.com/Narayana1217"
     },
     {
       "label": "LinkedIn",
