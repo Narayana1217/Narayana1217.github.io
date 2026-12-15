@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshmi Narayana Muppidi (Chris / Chintu) | Sr. Resource Executive</title>
+  <!-- Google Fonts: Plus Jakarta Sans (UI/Body) & Playfair Display (Executive Editorial Headings) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            exec: {
+              bg: 'var(--bg-primary)',
+              surface: 'var(--bg-surface)',
+              subtle: 'var(--bg-subtle)',
+              border: 'var(--border-color)',
+              primary: 'var(--text-primary)',
+              muted: 'var(--text-muted)',
+              accent: 'var(--accent-color)',
+              accentHover: 'var(--accent-hover)',
+              accentContrast: 'var(--accent-contrast)',
+              badgeBg: 'var(--badge-bg)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 1. Oxford Navy & Gold (Default Executive Light) */
+    :root, [data-theme="oxford-navy"] {
+      --bg-primary: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-color: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-muted: #475569;
+      --accent-color: #B45309;
+      --accent-hover: #92400E;
+      --accent-contrast: #FFFFFF;
+      --badge-bg: rgba(180, 83, 9, 0.08);
+    }
+
+    /* 2. Midnight Obsidian & Emerald (Executive Dark) */
+    [data-theme="midnight-obsidian"] {
+      --bg-primary: #090D16;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --border-color: #1F2937;
+      --text-primary: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-color: #10B981;
+      --accent-hover: #059669;
+      --accent-contrast: #06130E;
+      --badge-bg: rgba(16, 185, 129, 0.12);
+    }
+
+    /* 3. Ivory & Forest Slate (Editorial Consulting) */
+    [data-theme="ivory-forest"] {
+      --bg-primary: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3F1EC;
+      --border-color: #E5E0D8;
+      --text-primary: #14532D;
+      --text-muted: #4B5563;
+      --accent-color: #92400E;
+      --accent-hover: #78350F;
+      --accent-contrast: #FFFFFF;
+      --badge-bg: rgba(146, 64, 14, 0.08);
+    }
+
+    /* 4. Royal Indigo & Platinum (Fortune-500 Corporate) */
+    [data-theme="royal-indigo"] {
+      --bg-primary: #FFFFFF;
+      --bg-surface: #F1F5F9;
+      --bg-subtle: #E2E8F0;
+      --border-color: #CBD5E1;
+      --text-primary: #1E1B4B;
+      --text-muted: #475569;
+      --accent-color: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-contrast: #FFFFFF;
+      --badge-bg: rgba(37, 99, 235, 0.09);
+    }
+
+    /* 5. Burgundy & Charcoal (Senior Executive) */
+    [data-theme="burgundy-charcoal"] {
+      --bg-primary: #FDFCFB;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F5F2EF;
+      --border-color: #E7E2DD;
+      --text-primary: #1C1917;
+      --text-muted: #57534E;
+      --accent-color: #881337;
+      --accent-hover: #9F1239;
+      --accent-contrast: #FFFFFF;
+      --badge-bg: rgba(136, 19, 55, 0.08);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* =========================================================================
+       INTERACTIVE MOTION, CURSOR FOLLOWER, SPOTLIGHT & RIPPLE STYLES
+       ========================================================================= */
+    #scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-color), var(--text-primary));
+      z-index: 60;
+      pointer-events: none;
+      transition: width 0.08s ease-out;
+    }
+
+    #ambient-constellation-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Spring-interpolated precision cursor follower (Desktop pointer devices) */
+    #custom-cursor-dot,
+    #custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 70;
+      border-radius: 9999px;
+      opacity: 0;
+      transition: opacity 0.25s ease, width 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease;
+      will-change: transform;
+    }
+
+    #custom-cursor-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-color);
+      margin-left: -3.5px;
+      margin-top: -3.5px;
+    }
+
+    #custom-cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--accent-color);
+      background-color: transparent;
+      margin-left: -18px;
+      margin-top: -18px;
+    }
+
+    body.cursor-active #custom-cursor-dot,
+    body.cursor-active #custom-cursor-ring {
+      opacity: 1;
+    }
+
+    body.cursor-hover #custom-cursor-ring {
+      width: 52px;
+      height: 52px;
+      margin-left: -26px;
+      margin-top: -26px;
+      background-color: var(--badge-bg);
+      border-color: var(--accent-color);
+    }
+
+    body.cursor-hover #custom-cursor-dot {
+      width: 5px;
+      height: 5px;
+      margin-left: -2.5px;
+      margin-top: -2.5px;
+    }
+
+    body.cursor-pressed #custom-cursor-ring {
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      background-color: var(--badge-bg);
+    }
+
+    /* Cursor-tracking spotlight & subtle 3D tilt cards */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        420px circle at var(--mouse-x) var(--mouse-y),
+        var(--badge-bg),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--accent-color);
+    }
+
+    /* Localized tactile click ripple */
+    .ripple-host {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .click-ripple-wave {
+      position: absolute;
+      border-radius: 9999px;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, var(--badge-bg) 70%, transparent 100%);
+      pointer-events: none;
+      animation: rippleExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 20;
+    }
+
+    @keyframes rippleExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2.6);
+        opacity: 0;
+      }
+    }
+
+    /* Magnetic CTA transition */
+    .magnetic-cta {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
+    }
+
+    /* Staggered IntersectionObserver Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Motion Mode Overrides */
+    body[data-motion="subtle"] #custom-cursor-dot,
+    body[data-motion="subtle"] #custom-cursor-ring {
+      display: none !important;
+    }
+
+    body[data-motion="subtle"] #ambient-constellation-canvas {
+      opacity: 0.35;
+    }
+
+    body[data-motion="subtle"] .spotlight-card {
+      transform: none !important;
+    }
+
+    /* Clean Print Styles for Resume Modal */
+    @media print {
+      #ambient-constellation-canvas,
+      #custom-cursor-dot,
+      #custom-cursor-ring,
+      #scroll-progress-bar,
+      #toast-container {
+        display: none !important;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #resume-printable-sheet,
+      #resume-printable-sheet * {
+        visibility: visible;
+      }
+      #resume-printable-sheet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      #resume-modal-toolbar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-exec-accent selection:text-exec-accentContrast min-h-screen flex flex-col relative" data-theme="oxford-navy" data-motion="full">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Interactive Constellation & Click-Shockwave Canvas -->
+  <canvas id="ambient-constellation-canvas" aria-hidden="true"></canvas>
+
+  <!-- Spring-Interpolated Precision Cursor Follower -->
+  <div id="custom-cursor-ring" aria-hidden="true"></div>
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- Non-blocking Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- 1. Sticky Top Executive Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-exec-border bg-exec-bg/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Left: Monogram Emblem ('LM') & Name -->
+      <a href="#about" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-exec-primary text-exec-bg font-serif font-bold text-sm sm:text-base flex items-center justify-center tracking-wider shadow-sm group-hover:opacity-90 transition-opacity shrink-0">
+          LM
+        </div>
+        <div class="min-w-0">
+          <span class="font-serif font-bold text-sm sm:text-lg text-exec-primary block leading-tight truncate">
+            Lakshmi Narayana Muppidi
+          </span>
+          <span class="text-[11px] font-medium text-exec-muted block leading-tight truncate">
+            Chris (Chintu) &middot; Sr. Resource Executive
+          </span>
+        </div>
+      </a>
+
+      <!-- Center: Clean Navigation Links -->
+      <nav class="hidden xl:flex items-center gap-6 text-sm font-medium text-exec-muted">
+        <a href="#about" class="hover:text-exec-primary transition-colors">About</a>
+        <a href="#experience" class="hover:text-exec-primary transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-exec-primary transition-colors">Projects</a>
+        <a href="#credentials" class="hover:text-exec-primary transition-colors">Credentials</a>
+        <a href="#contact" class="hover:text-exec-primary transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right: 5-Theme Swatch Switcher, Motion Toggle & Action Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- 5-Theme Executive Color Palette Switcher -->
+        <div
+          class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full bg-exec-surface border border-exec-border shadow-xs"
+          role="group"
+          aria-label="Executive Color Palette Switcher"
+        >
+          <span class="hidden 2xl:inline text-[11px] font-semibold text-exec-muted pr-1">Palette</span>
+          <button
+            type="button"
+            data-theme-target="oxford-navy"
+            title="Oxford Navy & Gold"
+            aria-label="Oxford Navy & Gold"
+            class="theme-swatch w-4 h-4 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer ring-2 ring-offset-1 ring-exec-accent"
+            style="background: linear-gradient(135deg, #0F172A 50%, #B45309 50%);"
+          ></button>
+          <button
+            type="button"
+            data-theme-target="midnight-obsidian"
+            title="Midnight Obsidian & Emerald"
+            aria-label="Midnight Obsidian & Emerald"
+            class="theme-swatch w-4 h-4 rounded-full border border-white/20 transition-transform hover:scale-110 cursor-pointer"
+            style="background: linear-gradient(135deg, #090D16 50%, #10B981 50%);"
+          ></button>
+          <button
+            type="button"
+            data-theme-target="ivory-forest"
+            title="Ivory & Forest Slate"
+            aria-label="Ivory & Forest Slate"
+            class="theme-swatch w-4 h-4 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer"
+            style="background: linear-gradient(135deg, #14532D 50%, #92400E 50%);"
+          ></button>
+          <button
+            type="button"
+            data-theme-target="royal-indigo"
+            title="Royal Indigo & Platinum"
+            aria-label="Royal Indigo & Platinum"
+            class="theme-swatch w-4 h-4 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer"
+            style="background: linear-gradient(135deg, #1E1B4B 50%, #2563EB 50%);"
+          ></button>
+          <button
+            type="button"
+            data-theme-target="burgundy-charcoal"
+            title="Burgundy & Charcoal"
+            aria-label="Burgundy & Charcoal"
+            class="theme-swatch w-4 h-4 rounded-full border border-black/20 transition-transform hover:scale-110 cursor-pointer"
+            style="background: linear-gradient(135deg, #1C1917 50%, #881337 50%);"
+          ></button>
+        </div>
+
+        <!-- Motion Mode Toggle (On / Subtle) -->
+        <button
+          type="button"
+          id="motion-toggle-btn"
+          class="hidden md:inline-flex px-2.5 py-1.5 rounded-full bg-exec-surface border border-exec-border hover:border-exec-accent text-[11px] font-semibold text-exec-primary items-center gap-1.5 transition-colors cursor-pointer"
+          title="Toggle interactive cursor & particle motion intensity"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-exec-accent"></i>
+          <span id="motion-toggle-label">Motion: On</span>
+        </button>
+
+        <!-- Resume Modal Trigger -->
+        <button
+          type="button"
+          id="nav-resume-btn"
+          class="px-3 sm:px-3.5 py-2 rounded-xl bg-exec-accent hover:bg-exec-accentHover text-exec-accentContrast font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
+        >
+          <i data-lucide="file-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>Resume</span>
+        </button>
+
+        <!-- Standalone HTML Export -->
+        <button
+          type="button"
+          id="export-html-btn"
+          class="hidden lg:inline-flex px-3.5 py-2 rounded-xl bg-exec-surface border border-exec-border hover:border-exec-accent text-exec-primary font-semibold text-xs sm:text-sm transition-colors items-center gap-1.5 cursor-pointer"
+          title="Download standalone index.html with active palette"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-exec-accent"></i>
+          <span>Export HTML</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation"
+          class="xl:hidden p-2 rounded-xl bg-exec-surface border border-exec-border text-exec-primary cursor-pointer"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden border-t border-exec-border bg-exec-surface px-4 py-3 space-y-1.5 text-sm">
+      <a href="#about" class="block py-2 px-3 rounded-xl hover:bg-exec-subtle text-exec-primary font-medium">About</a>
+      <a href="#experience" class="block py-2 px-3 rounded-xl hover:bg-exec-subtle text-exec-primary font-medium">Experience</a>
+      <a href="#projects" class="block py-2 px-3 rounded-xl hover:bg-exec-subtle text-exec-primary font-medium">Projects</a>
+      <a href="#credentials" class="block py-2 px-3 rounded-xl hover:bg-exec-subtle text-exec-primary font-medium">Credentials &amp; Skills</a>
+      <a href="#contact" class="block py-2 px-3 rounded-xl hover:bg-exec-subtle text-exec-primary font-medium">Contact</a>
+      <div class="pt-1 border-t border-exec-border flex flex-wrap gap-2">
+        <button
+          type="button"
+          id="mobile-motion-btn"
+          class="flex-1 py-2 px-3 rounded-xl bg-exec-subtle text-exec-primary font-semibold flex items-center justify-center gap-1.5 text-xs cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-exec-accent"></i>
+          <span id="mobile-motion-label">Motion: On</span>
+        </button>
+        <button
+          type="button"
+          id="mobile-export-btn"
+          class="flex-1 py-2 px-3 rounded-xl bg-exec-subtle text-exec-accent font-semibold flex items-center justify-center gap-1.5 text-xs cursor-pointer"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Export HTML</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 relative z-10">
+    <!-- 2. Executive Hero & Identity Dossier -->
+    <section id="about" class="border-b border-exec-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- Left Column (7 Cols): Editorial Identity, Executive Summary, CTAs & Pillars -->
+          <div class="lg:col-span-7 space-y-7 reveal-on-scroll" style="--reveal-delay: 0ms;">
+            <!-- Status Indicator -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-exec-badgeBg border border-exec-accent/25 text-xs font-semibold text-exec-accent">
+              <span class="w-2 h-2 rounded-full bg-exec-accent animate-pulse"></span>
+              <span>Sr. Resource Executive &middot; Global IT Talent &amp; Software Engineering</span>
+            </div>
+
+            <!-- Display Headline & Subtitle -->
+            <div class="space-y-2.5">
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-exec-primary leading-[1.12]">
+                Lakshmi Narayana Muppidi
+              </h1>
+              <p class="font-serif italic text-xl sm:text-2xl text-exec-accent font-semibold">
+                Professionally known as Chris (Chintu)
+              </p>
+            </div>
+
+            <!-- Executive Summary -->
+            <p class="text-base sm:text-[17px] text-exec-muted leading-relaxed max-w-2xl">
+              Results-driven Sr. Resource Executive and Computer Science Engineering graduate bridging technical acumen with full-lifecycle IT talent acquisition and bench sales. Experienced in partnering with Tier-1 vendors, prime vendors, and direct clients across the US and India, backed by hands-on foundations in Python, relational databases, and machine learning.
+            </p>
+
+            <!-- Primary Executive CTAs (Magnetic Attraction Enabled) -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="magnetic-cta px-5 py-3 rounded-xl bg-exec-accent hover:bg-exec-accentHover text-exec-accentContrast font-semibold text-sm transition-all shadow-sm inline-flex items-center gap-2"
+              >
+                <i data-lucide="linkedin" class="w-4 h-4"></i>
+                <span>Connect on LinkedIn</span>
+              </a>
+
+              <button
+                type="button"
+                id="hero-vcard-btn"
+                class="magnetic-cta px-5 py-3 rounded-xl bg-exec-surface border border-exec-border hover:border-exec-accent text-exec-primary font-semibold text-sm transition-all inline-flex items-center gap-2 cursor-pointer"
+              >
+                <i data-lucide="contact" class="w-4 h-4 text-exec-accent"></i>
+                <span>Download vCard (.vcf)</span>
+              </button>
+
+              <button
+                type="button"
+                id="hero-resume-btn"
+                class="magnetic-cta px-5 py-3 rounded-xl bg-exec-subtle hover:bg-exec-border/60 text-exec-primary font-semibold text-sm transition-all inline-flex items-center gap-2 cursor-pointer"
+              >
+                <i data-lucide="file-text" class="w-4 h-4 text-exec-accent"></i>
+                <span>View Full Resume</span>
+              </button>
+            </div>
+
+            <!-- 3 Executive Pillar Metrics -->
+            <div class="pt-6 border-t border-exec-border grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="spotlight-card p-4 rounded-2xl bg-exec-surface border border-exec-border">
+                <p class="text-xs font-bold uppercase tracking-wider text-exec-accent">US &amp; India IT Staffing</p>
+                <p class="font-serif font-bold text-lg text-exec-primary mt-1">Full-Lifecycle Recruiting</p>
+              </div>
+              <div class="spotlight-card p-4 rounded-2xl bg-exec-surface border border-exec-border">
+                <p class="text-xs font-bold uppercase tracking-wider text-exec-accent">H1B, GC, USC, CPT/OPT</p>
+                <p class="font-serif font-bold text-lg text-exec-primary mt-1">Tier-1 &amp; Prime Vendors</p>
+              </div>
+              <div class="spotlight-card p-4 rounded-2xl bg-exec-surface border border-exec-border">
+                <p class="text-xs font-bold uppercase tracking-wider text-exec-accent">Python, SQL, PowerBI, ML</p>
+                <p class="font-serif font-bold text-lg text-exec-primary mt-1">B.Tech CSE Foundation</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 Cols): Executive Contact & Credentials Dossier Card -->
+          <div class="lg:col-span-5 reveal-on-scroll" style="--reveal-delay: 120ms;">
+            <div class="spotlight-card p-6 sm:p-8 rounded-3xl bg-exec-surface/95 backdrop-blur-xs border border-exec-border shadow-sm space-y-5">
+              <div class="flex items-center justify-between pb-4 border-b border-exec-border">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-exec-accent">Executive Dossier</span>
+                  <h2 class="font-serif text-xl font-bold text-exec-primary mt-0.5">
+                    Direct &amp; Corporate Credentials
+                  </h2>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-exec-badgeBg text-exec-accent flex items-center justify-center shrink-0">
+                  <i data-lucide="badge-check" class="w-5 h-5"></i>
+                </div>
+              </div>
+
+              <!-- Structured Credential Rows -->
+              <div class="divide-y divide-exec-border text-xs sm:text-sm">
+                <!-- LinkedIn -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">LinkedIn</span>
+                    <a
+                      href="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-exec-accent hover:underline block truncate mt-0.5"
+                    >
+                      linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7"
+                    data-label="LinkedIn URL"
+                    class="copy-btn p-2 rounded-lg bg-exec-subtle hover:border-exec-accent border border-transparent text-exec-primary shrink-0 cursor-pointer"
+                    title="Copy LinkedIn URL"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <!-- Direct Phone / WhatsApp -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Direct Phone / WhatsApp</span>
+                    <a href="tel:+919951536211" class="font-semibold text-exec-primary hover:text-exec-accent transition-colors block mt-0.5">
+                      +91 9951536211
+                    </a>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <a
+                      href="https://wa.me/919951536211"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1.5 rounded-lg bg-exec-badgeBg text-exec-accent text-xs font-semibold hover:opacity-85"
+                    >
+                      WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      data-copy="9951536211"
+                      data-label="Direct Contact (9951536211)"
+                      class="copy-btn p-2 rounded-lg bg-exec-subtle hover:border-exec-accent border border-transparent text-exec-primary cursor-pointer"
+                      title="Copy Phone Number"
+                    >
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Personal Email -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Personal Email</span>
+                    <a href="mailto:laxminarayanamuppidi884@gmail.com" class="font-semibold text-exec-primary hover:text-exec-accent transition-colors block truncate mt-0.5">
+                      laxminarayanamuppidi884@gmail.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="laxminarayanamuppidi884@gmail.com"
+                    data-label="Personal Email"
+                    class="copy-btn p-2 rounded-lg bg-exec-subtle hover:border-exec-accent border border-transparent text-exec-primary shrink-0 cursor-pointer"
+                    title="Copy Personal Email"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <!-- Corporate Role -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Corporate Role</span>
+                    <a
+                      href="https://originteksolutions.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-exec-primary hover:text-exec-accent transition-colors block truncate mt-0.5"
+                    >
+                      Sr. Resource Executive &middot; Origin Tek Solutions
+                    </a>
+                  </div>
+                  <a
+                    href="https://originteksolutions.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="p-2 rounded-lg bg-exec-subtle text-exec-accent shrink-0"
+                    title="Visit Origin Tek Solutions"
+                  >
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+
+                <!-- Corporate Phone -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Corporate Phone (US)</span>
+                    <a href="tel:+14695292450" class="font-semibold text-exec-primary hover:text-exec-accent transition-colors block mt-0.5">
+                      +1 (469) 529-2450
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="+14695292450"
+                    data-label="Corporate Phone"
+                    class="copy-btn p-2 rounded-lg bg-exec-subtle hover:border-exec-accent border border-transparent text-exec-primary shrink-0 cursor-pointer"
+                    title="Copy Corporate Phone"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <!-- Corporate Email -->
+                <div class="py-3 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Corporate Email</span>
+                    <a href="mailto:chris@originteksolutions.com" class="font-semibold text-exec-primary hover:text-exec-accent transition-colors block truncate mt-0.5">
+                      chris@originteksolutions.com
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    data-copy="chris@originteksolutions.com"
+                    data-label="Corporate Email"
+                    class="copy-btn p-2 rounded-lg bg-exec-subtle hover:border-exec-accent border border-transparent text-exec-primary shrink-0 cursor-pointer"
+                    title="Copy Corporate Email"
+                  >
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <!-- Locations -->
+                <div class="pt-3">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-exec-muted">Operating Locations</span>
+                  <p class="font-medium text-exec-primary mt-0.5">
+                    Charlotte, NC (9700 Research Dr # 122, 28262) &amp; Hyderabad, India
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Professional Experience Timeline -->
+    <section id="experience" class="border-b border-exec-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-2xl mb-12 reveal-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-exec-accent">Career Progression</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-exec-primary mt-2">
+            Professional Experience
+          </h2>
+          <p class="text-sm sm:text-base text-exec-muted mt-2">
+            Delivering technical talent solutions, US bench consultant placements, and enterprise vendor governance.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Role 1: Origin Tek Solutions -->
+          <article class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border shadow-xs" style="--reveal-delay: 60ms;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-exec-border">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-exec-primary">
+                  Sr. Resource Executive &mdash;
+                  <a href="https://originteksolutions.com/" target="_blank" rel="noopener noreferrer" class="text-exec-accent hover:underline">
+                    Origin Tek Solutions
+                  </a>
+                </h3>
+                <p class="text-xs sm:text-sm text-exec-muted mt-1">
+                  9700 Research Dr # 122, Charlotte, NC 28262 &middot; Direct Desk: chris@originteksolutions.com
+                </p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-exec-badgeBg text-exec-accent text-xs font-bold w-fit shrink-0">
+                Charlotte, NC / Remote
+              </span>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm sm:text-[15px] text-exec-muted leading-relaxed">
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Spearheading strategic talent acquisition, client relationship management, and technical resource delivery across enterprise IT accounts.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Aligning specialized engineering consultants with mission-critical client requirements while maintaining high submission-to-interview conversion ratios.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Role 2: DATICS INC. -->
+          <article class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border shadow-xs" style="--reveal-delay: 140ms;">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-exec-border">
+              <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-exec-primary">
+                  Recruiter &mdash; <span class="text-exec-accent">DATICS INC.</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-exec-muted mt-1">
+                  Full-Lifecycle US IT Recruitment &amp; Bench Sales Operations
+                </p>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-exec-subtle border border-exec-border text-exec-primary text-xs font-bold w-fit shrink-0">
+                Jun 2024 – Till Now &middot; Hyderabad, India
+              </span>
+            </div>
+
+            <ul class="mt-5 space-y-3 text-sm sm:text-[15px] text-exec-muted leading-relaxed">
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Leading the full recruitment lifecycle for IT consultants, ensuring placements align with client requirements.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Marketed bench consultants (<strong class="text-exec-primary font-semibold">H1B, GC, USC, CPT/OPT</strong>) to Tier-1 vendors, prime vendors, and direct clients based on current market demand.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Used <strong class="text-exec-primary font-semibold">Dice, Monster, and LinkedIn</strong> to source requirements, build candidate pipelines, and generate interview opportunities.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Maintained strong relationships with consultants and vendors through regular follow-ups, feedback sharing, and status updates.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-exec-accent shrink-0 mt-1"></i>
+                <span>Managed consultant profiles, hotlists, submissions, and rate negotiations while coordinating closely with recruitment teams.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Featured Engineering Projects & Optional GitHub Sync -->
+    <section id="projects" class="border-b border-exec-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-on-scroll">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-exec-accent">Engineering &amp; Research</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-exec-primary mt-2">
+              Featured Engineering Projects
+            </h2>
+            <p class="text-sm sm:text-base text-exec-muted mt-2">
+              Applied machine learning systems and cloud virtualization security research conducted in Hyderabad.
+            </p>
+          </div>
+
+          <!-- Toggleable GitHub Sync Toolbar Trigger -->
+          <button
+            type="button"
+            id="toggle-github-bar-btn"
+            class="px-4 py-2.5 rounded-xl bg-exec-surface border border-exec-border hover:border-exec-accent text-exec-primary text-xs sm:text-sm font-semibold inline-flex items-center gap-2 w-fit transition-colors cursor-pointer"
+          >
+            <i data-lucide="github" class="w-4 h-4 text-exec-accent"></i>
+            <span>Sync GitHub Repositories</span>
+          </button>
+        </div>
+
+        <!-- Collapsible GitHub Sync Toolbar -->
+        <div id="github-sync-toolbar" class="hidden mb-8 p-4 sm:p-5 rounded-2xl bg-exec-surface border border-exec-border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm text-exec-muted">
+            <i data-lucide="git-branch" class="w-4 h-4 text-exec-accent shrink-0"></i>
+            <span>Optionally append live public repositories from a GitHub profile below the featured research projects:</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              id="github-username-input"
+              type="text"
+              placeholder="Enter GitHub username..."
+              class="px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-exec-bg border border-exec-border text-exec-primary placeholder-exec-muted focus:outline-none focus:border-exec-accent w-full sm:w-52"
+            />
+            <button
+              type="button"
+              id="fetch-github-btn"
+              class="px-4 py-2 rounded-xl bg-exec-accent hover:bg-exec-accentHover text-exec-accentContrast font-semibold text-xs sm:text-sm transition-colors shrink-0 cursor-pointer"
+            >
+              Load Repos
+            </button>
+          </div>
+        </div>
+
+        <!-- Two Featured Engineering Projects -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Featured Project 1 -->
+          <article class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border flex flex-col justify-between shadow-xs" style="--reveal-delay: 60ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-exec-badgeBg text-exec-accent text-xs font-bold">
+                  Machine Learning &amp; IoT Telemetry
+                </span>
+                <span class="text-xs font-semibold text-exec-muted">Hyderabad</span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-exec-primary leading-snug">
+                Crop And Fertilizer Recommendation System Using Machine Learning
+              </h3>
+
+              <p class="mt-4 text-sm sm:text-[15px] text-exec-muted leading-relaxed">
+                Machine learning agricultural decision-support system integrating soil temperature, humidity, soil moisture, pH, and NPK nutrient sensor telemetry to recommend optimal crops and fertilizers, lowering soil degradation risk and improving yield sustainability.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-exec-border flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Python</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Supervised ML</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">NPK &amp; pH Sensor Data</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Precision Agriculture</span>
+            </div>
+          </article>
+
+          <!-- Featured Project 2 -->
+          <article class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border flex flex-col justify-between shadow-xs" style="--reveal-delay: 140ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="px-3 py-1 rounded-full bg-exec-badgeBg text-exec-accent text-xs font-bold">
+                  Cloud Systems &amp; Security Research
+                </span>
+                <span class="text-xs font-semibold text-exec-muted">Hyderabad</span>
+              </div>
+
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-exec-primary leading-snug">
+                Virtualisation, Containers And Unikernels
+              </h3>
+
+              <p class="mt-4 text-sm sm:text-[15px] text-exec-muted leading-relaxed">
+                Systems architecture and security research analyzing lightweight memory footprints, streamlined application packaging, and sub-second startup times of unikernels versus traditional virtual machines and containers, evaluating attack-surface minimization and vulnerability vectors across enterprise use cases.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-exec-border flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Virtualization</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">OS Containers</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Unikernel Security</span>
+              <span class="px-3 py-1 rounded-lg bg-exec-subtle text-exec-primary text-xs font-semibold">Attack-Surface Analysis</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Appended Live GitHub Repositories Container -->
+        <div id="github-repos-section" class="hidden mt-10 pt-8 border-t border-exec-border">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-serif text-xl font-bold text-exec-primary">
+              Public GitHub Repositories (<span id="synced-gh-user" class="text-exec-accent"></span>)
+            </h3>
+            <a id="synced-gh-url" href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-exec-accent hover:underline">
+              View on GitHub &nearr;
+            </a>
+          </div>
+          <div id="github-repos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Core Competencies, Education & Leadership (2-Column Grid) -->
+    <section id="credentials" class="border-b border-exec-border">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="max-w-2xl mb-12 reveal-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-exec-accent">Qualifications &amp; Capabilities</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-exec-primary mt-2">
+            Core Competencies, Education &amp; Leadership
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          <!-- Left Card: Filterable Core Competencies -->
+          <div class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border flex flex-col justify-between space-y-6 shadow-xs" style="--reveal-delay: 60ms;">
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-exec-border">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-exec-badgeBg text-exec-accent flex items-center justify-center">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-bold text-exec-primary">Core Competencies</h3>
+                </div>
+              </div>
+
+              <!-- Interactive Domain Filter Pills -->
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Filter Core Competencies">
+                <button
+                  type="button"
+                  data-skill-filter="all"
+                  class="skill-filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-exec-accent text-exec-accentContrast transition-all cursor-pointer"
+                >
+                  All Domains
+                </button>
+                <button
+                  type="button"
+                  data-skill-filter="recruiting"
+                  class="skill-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-exec-subtle text-exec-muted hover:text-exec-primary border border-exec-border transition-all cursor-pointer"
+                >
+                  Talent &amp; Bench Sales
+                </button>
+                <button
+                  type="button"
+                  data-skill-filter="software"
+                  class="skill-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-exec-subtle text-exec-muted hover:text-exec-primary border border-exec-border transition-all cursor-pointer"
+                >
+                  Software &amp; Web
+                </button>
+                <button
+                  type="button"
+                  data-skill-filter="data"
+                  class="skill-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-exec-subtle text-exec-muted hover:text-exec-primary border border-exec-border transition-all cursor-pointer"
+                >
+                  Data &amp; Databases
+                </button>
+              </div>
+
+              <!-- Group 1: Talent Acquisition & Bench Sales -->
+              <div class="skill-group-block transition-all duration-300" data-skill-domain="recruiting">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-exec-accent mb-3">
+                  Talent Acquisition &amp; Bench Sales
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Full-Lifecycle IT Recruiting</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Bench Sales (H1B/GC/USC/OPT)</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Tier-1 &amp; Prime Vendor Relations</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Rate Negotiation</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Hotlist Management</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Dice / Monster / LinkedIn Sourcing</span>
+                </div>
+              </div>
+
+              <!-- Group 2: Software & Web Development -->
+              <div class="skill-group-block transition-all duration-300" data-skill-domain="software">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-exec-accent mb-3">
+                  Software &amp; Web Development
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Python</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">HTML</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">CSS</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">JavaScript</span>
+                </div>
+              </div>
+
+              <!-- Group 3: Data, Databases & OS -->
+              <div class="skill-group-block transition-all duration-300" data-skill-domain="data">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-exec-accent mb-3">
+                  Data, Databases &amp; OS
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">MySQL</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">PostgreSQL</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">PowerBI</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-exec-subtle border border-exec-border text-xs font-semibold text-exec-primary">Windows</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Education & Community Leadership -->
+          <div class="spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border flex flex-col justify-between space-y-7 shadow-xs" style="--reveal-delay: 140ms;">
+            <div class="space-y-6">
+              <div class="flex items-center gap-3 pb-4 border-b border-exec-border">
+                <div class="w-10 h-10 rounded-xl bg-exec-badgeBg text-exec-accent flex items-center justify-center">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-exec-primary">Education &amp; Leadership</h3>
+              </div>
+
+              <!-- Education List -->
+              <div class="space-y-4">
+                <div class="pb-3.5 border-b border-exec-border/70">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="font-bold text-sm sm:text-base text-exec-primary">
+                      Bachelor of Technology (B.Tech), Computer Science &amp; Engineering
+                    </h4>
+                    <span class="text-xs font-bold text-exec-accent">2020 – 2023</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-exec-muted mt-1">
+                    Bharat Institute of Engineering and Technology, Hyderabad
+                  </p>
+                </div>
+
+                <div class="pb-3.5 border-b border-exec-border/70">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="font-bold text-sm sm:text-base text-exec-primary">
+                      Diploma in Engineering
+                    </h4>
+                    <span class="text-xs font-semibold text-exec-muted">2017 – 2020</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-exec-muted mt-1">
+                    Mother Teresa Institute of Science and Technology, Sathupally
+                  </p>
+                </div>
+
+                <div class="pb-3.5 border-b border-exec-border/70">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h4 class="font-bold text-sm sm:text-base text-exec-primary">
+                      Secondary Schooling
+                    </h4>
+                    <span class="text-xs font-semibold text-exec-muted">2017</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-exec-muted mt-1">
+                    Sri Sai Prashanthi Vidyaniketan School, Bhongir
+                  </p>
+                </div>
+              </div>
+
+              <!-- Community Leadership / Volunteering -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-exec-subtle border border-exec-border">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-exec-accent">Volunteering &amp; Leadership</span>
+                  <span class="text-xs font-bold text-exec-primary">2021 – 2023</span>
+                </div>
+                <h4 class="font-serif font-bold text-base sm:text-lg text-exec-primary mt-1">
+                  Zonal In-Charge &mdash; Youth For Seva (YFS)
+                </h4>
+                <p class="text-xs sm:text-sm text-exec-muted mt-1.5 leading-relaxed">
+                  Coordinated organizational initiatives and managed large-scale community service events across the zone.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Executive Contact & Direct Inquiry Section -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal-on-scroll">
+          <span class="text-xs font-bold uppercase tracking-widest text-exec-accent">Executive Correspondence</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-exec-primary mt-2">
+            Direct Contact &amp; Corporate Desk
+          </h2>
+          <p class="text-sm sm:text-base text-exec-muted mt-2">
+            Connect directly for technical recruitment partnerships, bench consultant submissions, or software engineering opportunities.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 6 Cols: Side-by-Side / Stacked Personal & Corporate Cards -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+            <!-- Personal Direct Contact Card -->
+            <div class="spotlight-card reveal-on-scroll p-6 sm:p-7 rounded-3xl bg-exec-surface/95 border border-exec-border shadow-xs space-y-4" style="--reveal-delay: 60ms;">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-exec-accent">Personal Direct Contact</span>
+                <span class="text-xs font-semibold text-exec-muted">Hyderabad, India</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-exec-primary">Lakshmi Narayana Muppidi</h3>
+
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-exec-subtle">
+                  <a href="tel:+919951536211" class="font-semibold text-exec-primary hover:text-exec-accent flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-exec-accent shrink-0"></i>
+                    <span>+91 9951536211</span>
+                  </a>
+                  <button type="button" data-copy="9951536211" data-label="Direct Phone" class="copy-btn text-xs font-semibold text-exec-accent hover:underline cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-exec-subtle">
+                  <a href="mailto:laxminarayanamuppidi884@gmail.com" class="font-semibold text-exec-primary hover:text-exec-accent flex items-center gap-2 min-w-0">
+                    <i data-lucide="mail" class="w-4 h-4 text-exec-accent shrink-0"></i>
+                    <span class="truncate">laxminarayanamuppidi884@gmail.com</span>
+                  </a>
+                  <button type="button" data-copy="laxminarayanamuppidi884@gmail.com" data-label="Personal Email" class="copy-btn text-xs font-semibold text-exec-accent hover:underline shrink-0 cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-exec-subtle">
+                  <a href="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7" target="_blank" rel="noopener noreferrer" class="font-semibold text-exec-accent hover:underline flex items-center gap-2 min-w-0">
+                    <i data-lucide="linkedin" class="w-4 h-4 shrink-0"></i>
+                    <span class="truncate">linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7</span>
+                  </a>
+                  <button type="button" data-copy="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7" data-label="LinkedIn URL" class="copy-btn text-xs font-semibold text-exec-accent hover:underline shrink-0 cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Corporate Office Card -->
+            <div class="spotlight-card reveal-on-scroll p-6 sm:p-7 rounded-3xl bg-exec-surface/95 border border-exec-border shadow-xs space-y-4" style="--reveal-delay: 140ms;">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-exec-accent">Corporate Office</span>
+                <a href="https://originteksolutions.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-exec-accent hover:underline">
+                  originteksolutions.com &nearr;
+                </a>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-exec-primary">Origin Tek Solutions (Chris / Chintu)</h3>
+
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-exec-subtle">
+                  <a href="tel:+14695292450" class="font-semibold text-exec-primary hover:text-exec-accent flex items-center gap-2">
+                    <i data-lucide="phone-call" class="w-4 h-4 text-exec-accent shrink-0"></i>
+                    <span>+1 (469) 529-2450</span>
+                  </a>
+                  <button type="button" data-copy="+14695292450" data-label="Corporate Phone" class="copy-btn text-xs font-semibold text-exec-accent hover:underline cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-exec-subtle">
+                  <a href="mailto:chris@originteksolutions.com" class="font-semibold text-exec-primary hover:text-exec-accent flex items-center gap-2 min-w-0">
+                    <i data-lucide="briefcase" class="w-4 h-4 text-exec-accent shrink-0"></i>
+                    <span class="truncate">chris@originteksolutions.com</span>
+                  </a>
+                  <button type="button" data-copy="chris@originteksolutions.com" data-label="Corporate Email" class="copy-btn text-xs font-semibold text-exec-accent hover:underline shrink-0 cursor-pointer">
+                    Copy
+                  </button>
+                </div>
+
+                <div class="p-3 rounded-xl bg-exec-subtle flex items-start justify-between gap-2">
+                  <div class="flex items-start gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-exec-accent shrink-0 mt-0.5"></i>
+                    <div>
+                      <p class="font-medium text-exec-primary">9700 Research Dr # 122, Charlotte, NC 28262</p>
+                      <a
+                        href="https://www.google.com/maps/search/?api=1&query=9700+Research+Dr+%23+122%2C+Charlotte%2C+NC+28262"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-xs font-semibold text-exec-accent hover:underline inline-flex items-center gap-1 mt-1"
+                      >
+                        <span>View on Google Maps</span>
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 6 Cols: Direct Message Composer -->
+          <div class="lg:col-span-6 spotlight-card reveal-on-scroll p-6 sm:p-9 rounded-3xl bg-exec-surface/95 border border-exec-border shadow-xs" style="--reveal-delay: 180ms;">
+            <span class="text-xs font-bold uppercase tracking-wider text-exec-accent">Direct Inquiry</span>
+            <h3 class="font-serif text-2xl font-bold text-exec-primary mt-1">
+              Send a Direct Message
+            </h3>
+            <p class="text-xs sm:text-sm text-exec-muted mt-1 mb-6">
+              Select your preferred destination inbox, choose a subject category, and launch a pre-formatted draft or copy the inquiry text.
+            </p>
+
+            <form id="inquiry-composer-form" class="space-y-4">
+              <!-- Recipient Selector -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-exec-muted mb-2">
+                  Destination Inbox
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    data-recipient="laxminarayanamuppidi884@gmail.com"
+                    class="recipient-option p-3 rounded-xl border text-left transition-all bg-exec-badgeBg border-exec-accent text-exec-primary cursor-pointer"
+                  >
+                    <span class="block text-xs font-bold text-exec-accent">Personal Gmail</span>
+                    <span class="block text-xs truncate mt-0.5">laxminarayanamuppidi884@gmail.com</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-recipient="chris@originteksolutions.com"
+                    class="recipient-option p-3 rounded-xl border text-left transition-all bg-exec-subtle border-exec-border text-exec-muted hover:text-exec-primary cursor-pointer"
+                  >
+                    <span class="block text-xs font-bold">Origin Tek Corporate</span>
+                    <span class="block text-xs truncate mt-0.5">chris@originteksolutions.com</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Subject Category -->
+              <div>
+                <label for="inquiry-category" class="block text-xs font-bold uppercase tracking-wider text-exec-muted mb-1.5">
+                  Subject Category
+                </label>
+                <select
+                  id="inquiry-category"
+                  class="w-full px-4 py-2.5 text-sm rounded-xl bg-exec-bg border border-exec-border text-exec-primary focus:outline-none focus:border-exec-accent"
+                >
+                  <option value="Enterprise IT Staffing & Client Requirement">Enterprise IT Staffing &amp; Client Requirement</option>
+                  <option value="Bench Consultant Submission (H1B / GC / USC / CPT-OPT)">Bench Consultant Submission (H1B / GC / USC / CPT-OPT)</option>
+                  <option value="Tier-1 / Prime Vendor Partnership">Tier-1 / Prime Vendor Partnership</option>
+                  <option value="Software Engineering / Technical Opportunity">Software Engineering / Technical Opportunity</option>
+                  <option value="Executive Networking & General Inquiry">Executive Networking &amp; General Inquiry</option>
+                </select>
+              </div>
+
+              <!-- Sender Details -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="sender-name" class="block text-xs font-bold uppercase tracking-wider text-exec-muted mb-1.5">
+                    Your Name
+                  </label>
+                  <input
+                    id="sender-name"
+                    type="text"
+                    required
+                    placeholder="Full name"
+                    class="w-full px-4 py-2.5 text-sm rounded-xl bg-exec-bg border border-exec-border text-exec-primary placeholder-exec-muted focus:outline-none focus:border-exec-accent"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-contact" class="block text-xs font-bold uppercase tracking-wider text-exec-muted mb-1.5">
+                    Your Email or Phone
+                  </label>
+                  <input
+                    id="sender-contact"
+                    type="text"
+                    required
+                    placeholder="name@company.com"
+                    class="w-full px-4 py-2.5 text-sm rounded-xl bg-exec-bg border border-exec-border text-exec-primary placeholder-exec-muted focus:outline-none focus:border-exec-accent"
+                  />
+                </div>
+              </div>
+
+              <!-- Message Body -->
+              <div>
+                <label for="inquiry-message" class="block text-xs font-bold uppercase tracking-wider text-exec-muted mb-1.5">
+                  Message
+                </label>
+                <textarea
+                  id="inquiry-message"
+                  rows="4"
+                  required
+                  placeholder="Share role specifications, vendor partnership details, or project requirements..."
+                  class="w-full px-4 py-2.5 text-sm rounded-xl bg-exec-bg border border-exec-border text-exec-primary placeholder-exec-muted focus:outline-none focus:border-exec-accent"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button
+                  type="submit"
+                  class="flex-1 py-3 px-5 rounded-xl bg-exec-accent hover:bg-exec-accentHover text-exec-accentContrast font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Launch Mailto Draft</span>
+                </button>
+
+                <button
+                  type="button"
+                  id="copy-inquiry-btn"
+                  class="py-3 px-5 rounded-xl bg-exec-subtle hover:bg-exec-border/60 text-exec-primary font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <i data-lucide="copy" class="w-4 h-4 text-exec-accent"></i>
+                  <span>Copy Formatted Inquiry</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Executive Footer -->
+  <footer class="border-t border-exec-border py-8 bg-exec-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-exec-muted">
+      <div>
+        <span class="font-serif font-bold text-sm text-exec-primary">Lakshmi Narayana Muppidi (Chris / Chintu)</span>
+        <span class="block sm:inline sm:ml-2">Sr. Resource Executive &middot; Origin Tek Solutions</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="tel:+919951536211" class="hover:text-exec-accent transition-colors">+91 9951536211</a>
+        <span>&middot;</span>
+        <a href="mailto:laxminarayanamuppidi884@gmail.com" class="hover:text-exec-accent transition-colors">laxminarayanamuppidi884@gmail.com</a>
+        <span>&middot;</span>
+        <a href="https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7" target="_blank" rel="noopener noreferrer" class="text-exec-accent font-semibold hover:underline">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. Print-Ready Executive Resume Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="resume-modal-heading">
+    <div id="resume-modal-backdrop" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs"></div>
+
+    <div class="relative min-h-screen flex items-start justify-center p-3 sm:p-6">
+      <div class="relative w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden my-4">
+        <!-- Modal Action Toolbar (Hidden during Print) -->
+        <div id="resume-modal-toolbar" class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+            <span id="resume-modal-heading" class="text-xs sm:text-sm font-bold">Executive Curriculum Vitae &mdash; Lakshmi Narayana Muppidi</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="print-resume-btn"
+              class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <span>Print / Save as PDF</span>
+            </button>
+            <button
+              type="button"
+              id="close-resume-btn"
+              class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+              aria-label="Close Resume"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Crisp Printable Resume Document -->
+        <div id="resume-printable-sheet" class="p-7 sm:p-11 space-y-6 text-slate-800">
+          <!-- Header -->
+          <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                Lakshmi Narayana Muppidi
+              </h2>
+              <p class="text-sm font-semibold text-amber-800 mt-0.5">
+                Chris (Chintu) &middot; Sr. Resource Executive &amp; Computer Science Graduate
+              </p>
+            </div>
+            <div class="text-xs text-slate-700 space-y-0.5 sm:text-right">
+              <p><strong>Phone:</strong> +91 9951536211 &middot; Hyderabad, India</p>
+              <p><strong>Email:</strong> laxminarayanamuppidi884@gmail.com</p>
+              <p><strong>LinkedIn:</strong> linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7</p>
+              <p><strong>Corporate:</strong> chris@originteksolutions.com &middot; +1 (469) 529-2450</p>
+            </div>
+          </div>
+
+          <!-- Executive Summary -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Executive Summary
+            </h3>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+              Results-driven Sr. Resource Executive and Computer Science Engineering graduate bridging technical acumen with full-lifecycle IT talent acquisition and bench sales. Experienced in partnering with Tier-1 vendors, prime vendors, and direct clients across the US and India, backed by hands-on foundations in Python, relational databases, and machine learning.
+            </p>
+          </div>
+
+          <!-- Professional Experience -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-3">
+              Professional Experience
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-2">
+                  <h4 class="text-sm font-bold text-slate-900">Sr. Resource Executive &mdash; Origin Tek Solutions</h4>
+                  <span class="text-xs font-semibold text-slate-600">Charlotte, NC / Remote</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 mt-1 space-y-1">
+                  <li>Spearheading strategic talent acquisition, client relationship management, and technical resource delivery across enterprise IT accounts.</li>
+                  <li>Aligning specialized engineering consultants with mission-critical client requirements while maintaining high submission-to-interview conversion ratios.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between items-baseline gap-2">
+                  <h4 class="text-sm font-bold text-slate-900">Recruiter &mdash; DATICS INC.</h4>
+                  <span class="text-xs font-semibold text-slate-600">Jun 2024 – Till Now &middot; Hyderabad, India</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 mt-1 space-y-1">
+                  <li>Leading the full recruitment lifecycle for IT consultants, ensuring placements align with client requirements.</li>
+                  <li>Marketed bench consultants (H1B, GC, USC, CPT/OPT) to Tier-1 vendors, prime vendors, and direct clients based on current market demand.</li>
+                  <li>Used Dice, Monster, and LinkedIn to source requirements, build candidate pipelines, and generate interview opportunities.</li>
+                  <li>Maintained strong relationships with consultants and vendors through regular follow-ups, feedback sharing, and status updates.</li>
+                  <li>Managed consultant profiles, hotlists, submissions, and rate negotiations while coordinating closely with recruitment teams.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Engineering Projects -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-3">
+              Featured Engineering Projects
+            </h3>
+            <div class="space-y-3">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Crop And Fertilizer Recommendation System Using Machine Learning &mdash; Hyderabad</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">
+                  Machine learning agricultural decision-support system integrating soil temperature, humidity, soil moisture, pH, and NPK nutrient sensor telemetry to recommend optimal crops and fertilizers, lowering soil degradation risk and improving yield sustainability.
+                </p>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Virtualisation, Containers And Unikernels &mdash; Hyderabad</h4>
+                <p class="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed">
+                  Systems architecture and security research analyzing lightweight memory footprints, streamlined application packaging, and sub-second startup times of unikernels versus traditional virtual machines and containers, evaluating attack-surface minimization and vulnerability vectors across enterprise use cases.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Competencies -->
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Core Competencies
+            </h3>
+            <div class="space-y-1 text-xs sm:text-sm text-slate-700">
+              <p><strong>Talent Acquisition &amp; Bench Sales:</strong> Full-Lifecycle IT Recruiting, Bench Marketing (H1B, GC, USC, CPT/OPT), Tier-1 &amp; Prime Vendor Relations, Rate Negotiation, Hotlist Management, LinkedIn Recruiter, Dice, Monster</p>
+              <p><strong>Software &amp; Web Development:</strong> Python, HTML5, CSS3, JavaScript</p>
+              <p><strong>Data, Databases &amp; OS:</strong> MySQL, PostgreSQL, PowerBI, Windows</p>
+            </div>
+          </div>
+
+          <!-- Education & Leadership -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">
+                Education
+              </h3>
+              <ul class="space-y-1.5 text-xs text-slate-700">
+                <li><strong>Bachelor of Technology (B.Tech), CSE (2020 – 2023):</strong> Bharat Institute of Engineering and Technology, Hyderabad</li>
+                <li><strong>Diploma in Engineering (2017 – 2020):</strong> Mother Teresa Institute of Science and Technology, Sathupally</li>
+                <li><strong>Secondary Schooling (2017):</strong> Sri Sai Prashanthi Vidyaniketan School, Bhongir</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">
+                Community Leadership
+              </h3>
+              <p class="text-xs font-bold text-slate-900">Zonal In-Charge &mdash; Youth For Seva (YFS) (2021 – 2023)</p>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                Coordinated organizational initiatives and managed large-scale community service events across the zone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Executive Portfolio Controller for Lakshmi Narayana Muppidi (Chris / Chintu)
+     * Manages:
+     * 1. Interactive Constellation & Click-Shockwave Canvas (Theme-Aware)
+     * 2. Spring-Interpolated Precision Cursor Follower & Magnetic CTAs
+     * 3. Cursor-Tracking Card Spotlights & Subtle 3D Tilt
+     * 4. Localized Tactile Click Ripples & IntersectionObserver Scroll Reveals
+     * 5. 5-Theme Executive Palette Switcher, Motion Toggle, vCard, Print CV & Standalone HTML Export
+     */
+    const THEME_LABELS = {
+      'oxford-navy': 'Oxford Navy & Gold',
+      'midnight-obsidian': 'Midnight Obsidian & Emerald',
+      'ivory-forest': 'Ivory & Forest Slate',
+      'royal-indigo': 'Royal Indigo & Platinum',
+      'burgundy-charcoal': 'Burgundy & Charcoal'
+    };
+
+    const THEME_CANVAS_COLORS = {
+      'oxford-navy': { node: 'rgba(15, 23, 42, 0.28)', accent: 'rgba(180, 83, 9, 0.55)', rgbAccent: '180, 83, 9', rgbPrimary: '15, 23, 42' },
+      'midnight-obsidian': { node: 'rgba(248, 250, 252, 0.24)', accent: 'rgba(16, 185, 129, 0.65)', rgbAccent: '16, 185, 129', rgbPrimary: '248, 250, 252' },
+      'ivory-forest': { node: 'rgba(20, 83, 45, 0.26)', accent: 'rgba(146, 64, 14, 0.55)', rgbAccent: '146, 64, 14', rgbPrimary: '20, 83, 45' },
+      'royal-indigo': { node: 'rgba(30, 27, 75, 0.25)', accent: 'rgba(37, 99, 235, 0.58)', rgbAccent: '37, 99, 235', rgbPrimary: '30, 27, 75' },
+      'burgundy-charcoal': { node: 'rgba(28, 25, 23, 0.25)', accent: 'rgba(136, 19, 55, 0.55)', rgbAccent: '136, 19, 55', rgbPrimary: '28, 25, 23' }
+    };
+
+    let activeRecipient = 'laxminarayanamuppidi884@gmail.com';
+    let motionMode = 'full';
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-exec-surface border border-exec-accent/50 shadow-lg text-xs sm:text-sm text-exec-primary flex items-center gap-2.5 transition-all duration-300';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-exec-accent shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function applyTheme(themeKey, notify = false) {
+      if (!THEME_LABELS[themeKey]) themeKey = 'oxford-navy';
+      document.body.setAttribute('data-theme', themeKey);
+      try {
+        localStorage.setItem('lm_exec_palette', themeKey);
+      } catch (e) {}
+
+      document.querySelectorAll('.theme-swatch').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-theme-target') === themeKey;
+        if (isCurrent) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-exec-accent', 'scale-110');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-exec-accent', 'scale-110');
+        }
+      });
+
+      if (notify) {
+        showToast(`Palette switched to ${THEME_LABELS[themeKey]}`);
+      }
+    }
+
+    function applyMotionMode(mode, notify = false) {
+      motionMode = mode === 'subtle' ? 'subtle' : 'full';
+      document.body.setAttribute('data-motion', motionMode);
+      try {
+        localStorage.setItem('lm_exec_motion', motionMode);
+      } catch (e) {}
+
+      const labelText = motionMode === 'full' ? 'Motion: On' : 'Motion: Subtle';
+      const desktopLabel = document.getElementById('motion-toggle-label');
+      const mobileLabel = document.getElementById('mobile-motion-label');
+      if (desktopLabel) desktopLabel.textContent = labelText;
+      if (mobileLabel) mobileLabel.textContent = labelText;
+
+      if (notify) {
+        showToast(motionMode === 'full' ? 'Interactive cursor & particle animations enabled' : 'Subtle motion mode active');
+      }
+    }
+
+    function copyTextToClipboard(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard`);
+      } catch (err) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /**
+     * Generate & Download Valid Multi-Contact .vcf vCard
+     */
+    function downloadVCard() {
+      const vcardLines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Muppidi;Lakshmi Narayana;;;',
+        'FN:Lakshmi Narayana Muppidi (Chris / Chintu)',
+        'NICKNAME:Chris, Chintu',
+        'ORG:Origin Tek Solutions',
+        'TITLE:Sr. Resource Executive',
+        'TEL;TYPE=CELL,VOICE:+919951536211',
+        'TEL;TYPE=WORK,VOICE:+14695292450',
+        'EMAIL;TYPE=PREF,INTERNET:laxminarayanamuppidi884@gmail.com',
+        'EMAIL;TYPE=WORK,INTERNET:chris@originteksolutions.com',
+        'URL;TYPE=LINKEDIN:https://www.linkedin.com/in/lakshmi-narayana-muppidi-25a5b72a7',
+        'URL;TYPE=WORK:https://originteksolutions.com/',
+        'ADR;TYPE=WORK:;;9700 Research Dr # 122;Charlotte;NC;28262;USA',
+        'ADR;TYPE=HOME:;;Hyderabad;Hyderabad;Telangana;;India',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcardLines], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Lakshmi_Narayana_Muppidi_Chris.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Downloaded contact vCard (.vcf)');
+    }
+
+    /**
+     * Export Standalone HTML preserving the currently active color palette
+     */
+    function exportStandaloneHtml() {
+      const currentTheme = document.body.getAttribute('data-theme') || 'oxford-navy';
+      const clone = document.documentElement.cloneNode(true);
+      const clonedBody = clone.querySelector('body');
+      if (clonedBody) {
+        clonedBody.setAttribute('data-theme', currentTheme);
+        clonedBody.classList.remove('cursor-active', 'cursor-hover', 'cursor-pressed');
+      }
+
+      const toasts = clone.querySelector('#toast-container');
+      if (toasts) toasts.innerHTML = '';
+
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported standalone index.html (${THEME_LABELS[currentTheme]})`);
+    }
+
+    /**
+     * Optional GitHub Public Repository Sync
+     */
+    async function fetchGitHubRepos() {
+      const input = document.getElementById('github-username-input');
+      const username = input.value.trim().replace(/^@/, '');
+      if (!username) {
+        showToast('Please enter a GitHub username');
+        return;
+      }
+
+      const btn = document.getElementById('fetch-github-btn');
+      btn.textContent = 'Loading...';
+
+      try {
+        const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=updated&per_page=6`);
+        if (!res.ok) throw new Error(`GitHub user "@${username}" not found`);
+        const repos = await res.json();
+
+        const section = document.getElementById('github-repos-section');
+        const grid = document.getElementById('github-repos-grid');
+        document.getElementById('synced-gh-user').textContent = `@${username}`;
+        document.getElementById('synced-gh-url').href = `https://github.com/${encodeURIComponent(username)}`;
+
+        if (!Array.isArray(repos) || repos.length === 0) {
+          grid.innerHTML = '<p class="text-sm text-exec-muted col-span-3">No public repositories available for this account.</p>';
+        } else {
+          grid.innerHTML = repos.slice(0, 6).map(repo => `
+            <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="spotlight-card p-5 rounded-2xl bg-exec-surface border border-exec-border hover:border-exec-accent transition-all flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-sm text-exec-primary truncate">${repo.name}</h4>
+                <p class="text-xs text-exec-muted mt-1.5 line-clamp-2">${repo.description || 'Public GitHub repository'}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-exec-border flex items-center justify-between text-xs text-exec-muted">
+                <span>${repo.language || 'Code'}</span>
+                <span>★ ${repo.stargazers_count || 0}</span>
+              </div>
+            </a>
+          `).join('');
+        }
+
+        section.classList.remove('hidden');
+        showToast(`Loaded repositories for @${username}`);
+      } catch (err) {
+        showToast(err.message || 'Unable to load GitHub repositories');
+      } finally {
+        btn.textContent = 'Load Repos';
+      }
+    }
+
+    /**
+     * Interactive Constellation & Click-Shockwave Canvas + Precision Cursor Follower
+     */
+    function initInteractiveVisualEngine() {
+      const canvas = document.getElementById('ambient-constellation-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      const ringPos = { x: width / 2, y: height / 2 };
+      const dotPos = { x: width / 2, y: height / 2 };
+
+      const cursorDot = document.getElementById('custom-cursor-dot');
+      const cursorRing = document.getElementById('custom-cursor-ring');
+      const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+      // Floating network nodes
+      const nodeCount = Math.min(54, Math.max(24, Math.floor((width * height) / 26000)));
+      const nodes = Array.from({ length: nodeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        radius: 1.4 + Math.random() * 1.4,
+        isAccent: Math.random() > 0.65
+      }));
+
+      // Expanding click shockwaves & geometric spark particles
+      const shockwaves = [];
+      const sparks = [];
+
+      function spawnClickVisuals(x, y) {
+        const isSubtle = motionMode === 'subtle';
+        shockwaves.push({
+          x,
+          y,
+          radius: 4,
+          maxRadius: isSubtle ? 65 : 135,
+          alpha: isSubtle ? 0.45 : 0.85,
+          lineWidth: isSubtle ? 1.2 : 2
+        });
+
+        if (!isSubtle) {
+          shockwaves.push({
+            x,
+            y,
+            radius: 2,
+            maxRadius: 82,
+            alpha: 0.6,
+            lineWidth: 1.2
+          });
+        }
+
+        const sparkTotal = isSubtle ? 5 : 12;
+        for (let i = 0; i < sparkTotal; i++) {
+          const angle = (Math.PI * 2 * i) / sparkTotal + (Math.random() - 0.5) * 0.35;
+          const speed = (isSubtle ? 1.2 : 2.1) + Math.random() * 2.4;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.024 + Math.random() * 0.015,
+            size: 1.5 + Math.random() * 1.6
+          });
+        }
+
+        // Physically nudge nearby constellation nodes outward
+        const pushRadius = isSubtle ? 110 : 190;
+        nodes.forEach(node => {
+          const dx = node.x - x;
+          const dy = node.y - y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.1 && dist < pushRadius) {
+            const impulse = ((1 - dist / pushRadius) * (isSubtle ? 1.1 : 2.6));
+            node.vx += (dx / dist) * impulse;
+            node.vy += (dy / dist) * impulse;
+          }
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      if (isFinePointer) {
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          if (!pointer.active) {
+            pointer.active = true;
+            ringPos.x = e.clientX;
+            ringPos.y = e.clientY;
+            dotPos.x = e.clientX;
+            dotPos.y = e.clientY;
+            document.body.classList.add('cursor-active');
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          pointer.active = false;
+          document.body.classList.remove('cursor-active');
+        });
+
+        window.addEventListener('mousedown', () => {
+          document.body.classList.add('cursor-pressed');
+        }, { passive: true });
+
+        window.addEventListener('mouseup', () => {
+          document.body.classList.remove('cursor-pressed');
+        }, { passive: true });
+
+        // Hover state detection for interactive targets
+        document.addEventListener('mouseover', (e) => {
+          const interactive = e.target.closest('a, button, input, select, textarea, .spotlight-card');
+          if (interactive) {
+            document.body.classList.add('cursor-hover');
+          } else {
+            document.body.classList.remove('cursor-hover');
+          }
+        }, { passive: true });
+      }
+
+      // Global click shockwave & localized button ripple
+      document.addEventListener('click', (e) => {
+        spawnClickVisuals(e.clientX, e.clientY);
+
+        const rippleTarget = e.target.closest('button, a');
+        if (rippleTarget && !rippleTarget.classList.contains('theme-swatch')) {
+          rippleTarget.classList.add('ripple-host');
+          const rect = rippleTarget.getBoundingClientRect();
+          const wave = document.createElement('span');
+          const size = Math.max(rect.width, rect.height);
+          wave.className = 'click-ripple-wave';
+          wave.style.width = `${size}px`;
+          wave.style.height = `${size}px`;
+          wave.style.left = `${e.clientX - rect.left}px`;
+          wave.style.top = `${e.clientY - rect.top}px`;
+          rippleTarget.appendChild(wave);
+          setTimeout(() => wave.remove(), 680);
+        }
+      });
+
+      function animateLoop() {
+        ctx.clearRect(0, 0, width, height);
+
+        const activeTheme = document.body.getAttribute('data-theme') || 'oxford-navy';
+        const palette = THEME_CANVAS_COLORS[activeTheme] || THEME_CANVAS_COLORS['oxford-navy'];
+        const isSubtle = motionMode === 'subtle';
+        const connectionDist = isSubtle ? 105 : 145;
+        const pointerDist = isSubtle ? 120 : 185;
+
+        // Smooth spring interpolation for custom cursor follower
+        if (isFinePointer && pointer.active && !isSubtle && cursorDot && cursorRing) {
+          dotPos.x += (pointer.x - dotPos.x) * 0.45;
+          dotPos.y += (pointer.y - dotPos.y) * 0.45;
+          ringPos.x += (pointer.x - ringPos.x) * 0.16;
+          ringPos.y += (pointer.y - ringPos.y) * 0.16;
+
+          cursorDot.style.transform = `translate3d(${dotPos.x}px, ${dotPos.y}px, 0)`;
+          cursorRing.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0)`;
+        }
+
+        // Update and draw constellation nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          // Gentle velocity damping back to baseline drift
+          n.vx *= 0.992;
+          n.vy *= 0.992;
+          if (Math.abs(n.vx) < 0.14) n.vx += (Math.random() - 0.5) * 0.04;
+          if (Math.abs(n.vy) < 0.14) n.vy += (Math.random() - 0.5) * 0.04;
+
+          if (n.x < 0) { n.x = 0; n.vx *= -1; }
+          if (n.x > width) { n.x = width; n.vx *= -1; }
+          if (n.y < 0) { n.y = 0; n.vy *= -1; }
+          if (n.y > height) { n.y = height; n.vy *= -1; }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+          ctx.fillStyle = n.isAccent ? palette.accent : palette.node;
+          ctx.fill();
+
+          // Node-to-node hairline filaments
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < connectionDist) {
+              const alpha = (1 - dist / connectionDist) * (isSubtle ? 0.09 : 0.16);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.strokeStyle = `rgba(${palette.rgbPrimary}, ${alpha})`;
+              ctx.lineWidth = 0.75;
+              ctx.stroke();
+            }
+          }
+
+          // Cursor-to-node luminous filaments
+          if (pointer.active) {
+            const pDist = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+            if (pDist < pointerDist) {
+              const alpha = (1 - pDist / pointerDist) * (isSubtle ? 0.22 : 0.45);
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.strokeStyle = `rgba(${palette.rgbAccent}, ${alpha})`;
+              ctx.lineWidth = 1.05;
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Update and draw expanding click shockwave rings
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.radius += (sw.maxRadius - sw.radius) * 0.11;
+          sw.alpha *= 0.92;
+
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${palette.rgbAccent}, ${sw.alpha})`;
+          ctx.lineWidth = sw.lineWidth;
+          ctx.stroke();
+
+          if (sw.alpha < 0.02) {
+            shockwaves.splice(i, 1);
+          }
+        }
+
+        // Update and draw geometric spark particles
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.94;
+          sp.vy *= 0.94;
+          sp.life -= sp.decay;
+
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${palette.rgbAccent}, ${sp.life * 0.85})`;
+          ctx.fill();
+        }
+
+        requestAnimationFrame(animateLoop);
+      }
+
+      animateLoop();
+    }
+
+    /**
+     * Cursor-Tracking Card Spotlights, Subtle 3D Tilt & Magnetic CTA Attraction
+     */
+    function initCardSpotlightsAndMagnetics() {
+      const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      if (!isFinePointer) return;
+
+      document.addEventListener('mousemove', (e) => {
+        const card = e.target.closest('.spotlight-card');
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+
+          if (motionMode === 'full') {
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -2.2;
+            const rotateY = ((x - centerX) / centerX) * 2.2;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          }
+        }
+      }, { passive: true });
+
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // Subtle magnetic pull on primary hero CTAs
+      document.querySelectorAll('.magnetic-cta').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          if (motionMode !== 'full') return;
+          const rect = btn.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          btn.style.transform = `translate3d(${(dx * 0.16).toFixed(1)}px, ${(dy * 0.22).toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    /**
+     * Scroll Progress Hairline & Staggered IntersectionObserver Reveal
+     */
+    function initScrollChoreography() {
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const revealEls = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Restore Saved Executive Palette (or default to Oxford Navy & Gold)
+      let savedTheme = 'oxford-navy';
+      try {
+        savedTheme = localStorage.getItem('lm_exec_palette') || document.body.getAttribute('data-theme') || 'oxford-navy';
+      } catch (e) {}
+      applyTheme(savedTheme, false);
+
+      // Restore Saved Motion Mode
+      let savedMotion = 'full';
+      try {
+        savedMotion = localStorage.getItem('lm_exec_motion') || 'full';
+      } catch (e) {}
+      applyMotionMode(savedMotion, false);
+
+      // Motion Toggle Controls
+      const toggleMotion = () => applyMotionMode(motionMode === 'full' ? 'subtle' : 'full', true);
+      const motionBtn = document.getElementById('motion-toggle-btn');
+      const mobileMotionBtn = document.getElementById('mobile-motion-btn');
+      if (motionBtn) motionBtn.addEventListener('click', toggleMotion);
+      if (mobileMotionBtn) mobileMotionBtn.addEventListener('click', toggleMotion);
+
+      // Swatch Switcher Listeners
+      document.querySelectorAll('.theme-swatch').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.getAttribute('data-theme-target'), true);
+        });
+      });
+
+      // Mobile Menu Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileNavDrawer.classList.toggle('hidden');
+      });
+      mobileNavDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileNavDrawer.classList.add('hidden'));
+      });
+
+      // Interactive Core Competencies Filter Pills
+      document.querySelectorAll('.skill-filter-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          const targetDomain = pill.getAttribute('data-skill-filter');
+
+          document.querySelectorAll('.skill-filter-pill').forEach(p => {
+            const active = p === pill;
+            p.className = active
+              ? 'skill-filter-pill px-3 py-1.5 rounded-full text-xs font-bold bg-exec-accent text-exec-accentContrast transition-all cursor-pointer'
+              : 'skill-filter-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-exec-subtle text-exec-muted hover:text-exec-primary border border-exec-border transition-all cursor-pointer';
+          });
+
+          document.querySelectorAll('.skill-group-block').forEach(block => {
+            const blockDomain = block.getAttribute('data-skill-domain');
+            if (targetDomain === 'all' || blockDomain === targetDomain) {
+              block.classList.remove('hidden');
+            } else {
+              block.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Resume Modal Controls
+      const resumeModal = document.getElementById('resume-modal');
+      const openResume = () => resumeModal.classList.remove('hidden');
+      const closeResume = () => resumeModal.classList.add('hidden');
+
+      document.getElementById('nav-resume-btn').addEventListener('click', openResume);
+      document.getElementById('hero-resume-btn').addEventListener('click', openResume);
+      document.getElementById('close-resume-btn').addEventListener('click', closeResume);
+      document.getElementById('resume-modal-backdrop').addEventListener('click', closeResume);
+      document.getElementById('print-resume-btn').addEventListener('click', () => window.print());
+
+      // vCard & Export HTML Controls
+      document.getElementById('hero-vcard-btn').addEventListener('click', downloadVCard);
+      document.getElementById('export-html-btn').addEventListener('click', exportStandaloneHtml);
+      document.getElementById('mobile-export-btn').addEventListener('click', () => {
+        mobileNavDrawer.classList.add('hidden');
+        exportStandaloneHtml();
+      });
+
+      // One-Click Copy Buttons
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          copyTextToClipboard(btn.getAttribute('data-copy'), btn.getAttribute('data-label'));
+        });
+      });
+
+      // Optional GitHub Sync Toolbar Toggle & Fetch
+      const ghToolbar = document.getElementById('github-sync-toolbar');
+      document.getElementById('toggle-github-bar-btn').addEventListener('click', () => {
+        ghToolbar.classList.toggle('hidden');
+      });
+      document.getElementById('fetch-github-btn').addEventListener('click', fetchGitHubRepos);
+
+      // Direct Message Composer Recipient Selector
+      document.querySelectorAll('.recipient-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRecipient = btn.getAttribute('data-recipient');
+          document.querySelectorAll('.recipient-option').forEach(option => {
+            const selected = option === btn;
+            option.className = selected
+              ? 'recipient-option p-3 rounded-xl border text-left transition-all bg-exec-badgeBg border-exec-accent text-exec-primary cursor-pointer'
+              : 'recipient-option p-3 rounded-xl border text-left transition-all bg-exec-subtle border-exec-border text-exec-muted hover:text-exec-primary cursor-pointer';
+            const titleEl = option.querySelector('span:first-child');
+            if (titleEl) {
+              titleEl.className = selected ? 'block text-xs font-bold text-exec-accent' : 'block text-xs font-bold';
+            }
+          });
+        });
+      });
+
+      // Direct Message Composer Form & Copy
+      const composerForm = document.getElementById('inquiry-composer-form');
+      const formatInquiry = () => {
+        const category = document.getElementById('inquiry-category').value;
+        const sender = document.getElementById('sender-name').value.trim() || 'Prospective Partner';
+        const contact = document.getElementById('sender-contact').value.trim() || 'Not specified';
+        const message = document.getElementById('inquiry-message').value.trim();
+        return `Hello Lakshmi Narayana (Chris),\n\nTopic: ${category}\nFrom: ${sender}\nContact: ${contact}\n\n${message}`;
+      };
+
+      composerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const subject = encodeURIComponent(document.getElementById('inquiry-category').value);
+        const body = encodeURIComponent(formatInquiry());
+        window.location.href = `mailto:${activeRecipient}?subject=${subject}&body=${body}`;
+        showToast(`Opening email draft to ${activeRecipient}`);
+      });
+
+      document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+        copyTextToClipboard(formatInquiry(), 'Formatted inquiry');
+      });
+
+      // Initialize Interactive Visuals, Cursor Follower, Spotlights & Scroll Choreography
+      initInteractiveVisualEngine();
+      initCardSpotlightsAndMagnetics();
+      initScrollChoreography();
+    });
+  </script>
+</body>
+</html>
